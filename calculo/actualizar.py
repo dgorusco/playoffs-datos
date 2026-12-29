@@ -62,6 +62,13 @@ if falta_inf:
     # Que se juega cada equipo: [visitante, local, peso, [[equipo, objetivo, % si gana, % si pierde, % antes], ...]]
     D.setdefault('juego',{})[J]=[[g['v'],g['l'],round(max(x[5] for x in g['eq'])*100,1),[[x[0],['PO','DIV','N1'][x[1]],f(x[2]),f(x[3]),f(x[4])] for x in sorted(g['eq'],key=lambda x:-x[5]) if x[5]>=.04]] for g in S['imp']]
     if not a.prob and (cambia_reg or J not in D['probabilidad']): D['probabilidad'][J]={'fuente':'estimación',**{t:round(v[0]*100,1) if v[0]<.02 or v[0]>.98 else round(v[0]*100) for t,v in S['P'].items() if v[0]>0}}
+# Que puede decidirse en la jornada abierta (a partir de la 14; antes no hay casi nada que decidir)
+abierta=next((w for w in range(1,19) if not comp(w)),None)
+if abierta and abierta>=14:
+    if str(abierta) not in D.get('decide',{}) or cambia_reg:
+        (C/'tmp.json').write_text(json.dumps({'partidos':reg}))
+        D['decide']={str(abierta):json.loads(subprocess.run(['node','decide.js','tmp.json'],cwd=C,check=True,capture_output=True,text=True).stdout)};(C/'tmp.json').unlink()
+else: D.pop('decide',None)
 if a.prob:
     D['probabilidad'][J]={'fuente':'NFL.com',**{val(p.split('=')[0]):float(p.split('=')[1]) for p in a.prob.split(',')}}
 def fmt(d):
