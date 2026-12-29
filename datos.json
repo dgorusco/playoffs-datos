@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T06:08:50+01:00",
+ "actualizado": "2026-12-29T09:16:12+01:00",
  "jornadaActual": 16,
  "partidos": [
   [1,"2026-09-09","20:20","NE",10,"SEA",13],
@@ -301,7 +301,7 @@
   "13": {"fuente":"estimación","BUF":100,"NE":68,"NYJ":0.2,"BAL":0.4,"CIN":89,"CLE":49,"PIT":89,"HOU":6,"IND":0,"JAX":98,"DEN":97,"KC":98.9,"LV":4,"DAL":2,"NYG":84,"PHI":0.5,"WAS":13,"CHI":98.9,"DET":92,"GB":26,"MIN":98,"ATL":3,"CAR":85,"NO":1.3,"TB":11,"LAR":36,"SF":100,"SEA":49},
   "14": {"fuente":"estimación","BUF":100,"NE":51,"NYJ":0,"BAL":0,"CIN":97,"CLE":69,"PIT":83,"HOU":0.8,"IND":0,"JAX":99.8,"DEN":99.5,"KC":98.8,"LV":0.5,"DAL":3,"NYG":71,"PHI":0,"WAS":27,"CHI":99.6,"DET":95,"GB":18,"MIN":99.6,"CAR":91,"TB":10,"LAR":18,"SF":100,"SEA":69},
   "15": {"fuente":"estimación","BUF":100,"NE":83,"CIN":94,"CLE":42,"PIT":83,"JAX":100,"DEN":100,"KC":97,"NYG":95,"WAS":5,"CHI":99.3,"DET":99,"GB":18,"MIN":98.8,"CAR":100,"LAR":19,"SF":100,"SEA":67},
-  "16": {"fuente":"estimación","BUF":100,"NE":80,"CIN":99.6,"CLE":37,"PIT":83,"JAX":100,"DEN":100,"KC":99.9,"NYG":78,"WAS":22,"CHI":100,"DET":100,"GB":6,"MIN":97,"CAR":100,"LAR":3,"SF":100,"SEA":94}
+  "16": {"fuente":"NFL.com","CIN":99.5,"KC":99.5,"PIT":81.0,"NE":81.0,"CLE":38.0,"NYG":79.0,"MIN":97.0,"SEA":94.0,"LAR":3.0,"GB":6.0,"WAS":21.0}
  },
  "influencia": {
   "1": [["MIN","CHI",14,"PO","MIN",54.7,68.8],["PIT","NE",14,"PO","PIT",47.9,61.7],["SEA","ARI",14,"PO","SEA",39.8,53.4],["LV","LAC",14,"PO","LV",53.3,67],["CIN","HOU",13,"PO","CIN",46,59],["NYG","LAR",13,"PO","NYG",47.6,60.7],["WAS","DAL",13,"PO","DAL",37.4,24.6],["CAR","ATL",13,"PO","ATL",41.1,28.5],["IND","KC",12,"PO","KC",70.8,58.7],["DET","BUF",11,"PO","DET",40.4,51],["JAX","DEN",10,"PO","JAX",64.5,74.9],["CLE","TB",10,"PO","TB",44.9,34.8],["NO","BAL",10,"PO","NO",37,46.6],["PHI","TEN",10,"PO","PHI",44.6,54.2],["GB","NYJ",9,"PO","NYJ",65.2,56.6],["MIA","SF",8,"PO","SF",68.9,60.4]],
