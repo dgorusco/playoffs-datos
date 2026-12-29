@@ -24,7 +24,7 @@ for(let w=W0;w<=W1;w++){
   const P={};T.forEach(t=>P[t]=c[t].map(x=>x/N));
   const peso=[1,.6,.8];
   const imp=ver.map((gi,j)=>{const p=rest[gi],L=[];T.forEach(t=>[0,1,2].forEach(k=>{const a=cg[j][0][t][k]/cnt[j][0],b=cg[j][1][t][k]/cnt[j][1];L.push([Math.abs(a-b)*peso[k],k,t,a,b])}));L.sort((x,y)=>y[0]-x[0]);
-    return {w:p[0],v:p[3],l:p[5],pl:cnt[j][0]/N,top:L.slice(0,4)}}).sort((a,b)=>b.top[0][0]-a.top[0][0]);
+    return {w:p[0],v:p[3],l:p[5],pl:cnt[j][0]/N,top:L.slice(0,4),eq:[p[3],p[5]].map(t=>{const x=L.find(y=>y[2]===t),l=t===p[5];return [t,x[1],l?x[3]:x[4],l?x[4]:x[3],P[t][x[1]],x[0]]})}}).sort((a,b)=>b.top[0][0]-a.top[0][0]);
   out[w]={P,imp};
 }
 fs.writeFileSync('sim'+W0+'.json',JSON.stringify(out));

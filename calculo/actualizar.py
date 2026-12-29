@@ -52,14 +52,16 @@ for m in a.marca:
 for t in a.eliminado:
     if not any(val(t) in L for L in D['eliminados'].values()): D['eliminados'].setdefault(J,[]).append(val(t))
 (C/'sp.json').write_text(json.dumps(sp));(C/'games.json').write_text(json.dumps(reg))
-falta_inf=not comp(18) and (J not in D['influencia'] or cambia_reg and any(prev[(p[0],p[3],p[5])][4]!=p[4] for p in reg if p[0]<=viva))
+falta_inf=not comp(18) and (J not in D['influencia'] or J not in D.get('juego',{}) or cambia_reg and any(prev[(p[0],p[3],p[5])][4]!=p[4] for p in reg if p[0]<=viva))
 if falta_inf:
     subprocess.run(['node','sim.js',str(a.sims),f'{viva}-{viva}'],cwd=C,check=True,stdout=subprocess.DEVNULL)
     S=json.loads((C/f'sim{viva}.json').read_text())[J];(C/f'sim{viva}.json').unlink();f=lambda x:round(x*100,1);L=[]
     for g in S['imp']:
         t=g['top'];q=next((x for x in t if x[2] in(g['v'],g['l']) and x[0]>=.6*t[0][0]),t[0]);L.append([g['v'],g['l'],round(t[0][0]*100),['PO','DIV','N1'][q[1]],q[2],f(q[3]),f(q[4])])
     D['influencia'][J]=L
-    if not a.prob: D['probabilidad'][J]={'fuente':'estimación',**{t:round(v[0]*100,1) if v[0]<.02 or v[0]>.98 else round(v[0]*100) for t,v in S['P'].items() if v[0]>0}}
+    # Que se juega cada equipo: [visitante, local, peso, [[equipo, objetivo, % si gana, % si pierde, % antes], ...]]
+    D.setdefault('juego',{})[J]=[[g['v'],g['l'],round(max(x[5] for x in g['eq'])*100,1),[[x[0],['PO','DIV','N1'][x[1]],f(x[2]),f(x[3]),f(x[4])] for x in sorted(g['eq'],key=lambda x:-x[5]) if x[5]>=.04]] for g in S['imp']]
+    if not a.prob and (cambia_reg or J not in D['probabilidad']): D['probabilidad'][J]={'fuente':'estimación',**{t:round(v[0]*100,1) if v[0]<.02 or v[0]>.98 else round(v[0]*100) for t,v in S['P'].items() if v[0]>0}}
 if a.prob:
     D['probabilidad'][J]={'fuente':'NFL.com',**{val(p.split('=')[0]):float(p.split('=')[1]) for p in a.prob.split(',')}}
 def fmt(d):
