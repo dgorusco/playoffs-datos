@@ -3,9 +3,10 @@
   python3 calculo/actualizar.py [--csv fichero] [--resultado NYG@DET=20-24 ...] [--prob CIN=99.5,PIT=81 ]
                                 [--marca DET=Y ...] [--eliminado GB ...] [--sims 60000]
 - Descarga los resultados de nflverse. --resultado anade un marcador (visitante@local=puntos) que aun no este alli.
-- jornadaActual solo avanza cuando TODOS los partidos de la jornada tienen resultado.
-- --prob: % de play offs publicados por NFL.com para jornadaActual. Sin --prob, y si no los hay ya, usa la simulacion ("estimacion").
-- --marca X/Y/Z y --eliminado se aplican a jornadaActual.
+- jornadaActual es la ultima jornada COMPLETA. La web abre sola la siguiente y la muestra como provisional.
+- Con la siguiente jornada a medias, porcentajes, influencia, marcas y eliminados se guardan con el numero de esa jornada.
+- --prob: % de play offs publicados por NFL.com (jornada en juego, o la ultima completa). Sin --prob, y si no los hay ya, usa la simulacion ("estimacion").
+- --marca X/Y/Z y --eliminado se aplican a esa misma jornada.
 Imprime un resumen y si ha habido cambios."""
 import argparse,csv,io,json,subprocess,datetime,zoneinfo,pathlib,urllib.request,sys
 R=pathlib.Path(__file__).resolve().parent.parent;C=R/'calculo'
@@ -38,7 +39,9 @@ viejos=[p for p in D['playoffs'] if not any(p[0]==q[0] and p[1]==q[1] and p[3]==
 comp=lambda w:all(p[4] is not None for p in reg if p[0]==w)
 j=D['jornadaActual']
 while j<18 and comp(j) and comp(j+1): j+=1
-cambia_reg=reg!=D['partidos'];D['partidos']=reg;D['playoffs']=viejos+po;D['jornadaActual']=j;J=str(j)
+cambia_reg=reg!=D['partidos'];D['partidos']=reg;D['playoffs']=viejos+po;D['jornadaActual']=j
+viva=j+1 if j<18 and comp(j) and any(p[4] is not None for p in reg if p[0]==j+1) else j   # jornada en juego
+J=str(viva)
 T=json.loads((C/'t.json').read_text())
 def val(t):
     t=eq(t)
@@ -49,10 +52,10 @@ for m in a.marca:
 for t in a.eliminado:
     if not any(val(t) in L for L in D['eliminados'].values()): D['eliminados'].setdefault(J,[]).append(val(t))
 (C/'sp.json').write_text(json.dumps(sp));(C/'games.json').write_text(json.dumps(reg))
-falta_inf=j<18 and (J not in D['influencia'] or cambia_reg and any(prev[(p[0],p[3],p[5])][4]!=p[4] for p in reg if p[0]<=j))
+falta_inf=not comp(18) and (J not in D['influencia'] or cambia_reg and any(prev[(p[0],p[3],p[5])][4]!=p[4] for p in reg if p[0]<=viva))
 if falta_inf:
-    subprocess.run(['node','sim.js',str(a.sims),f'{j}-{j}'],cwd=C,check=True,stdout=subprocess.DEVNULL)
-    S=json.loads((C/f'sim{j}.json').read_text())[J];(C/f'sim{j}.json').unlink();f=lambda x:round(x*100,1);L=[]
+    subprocess.run(['node','sim.js',str(a.sims),f'{viva}-{viva}'],cwd=C,check=True,stdout=subprocess.DEVNULL)
+    S=json.loads((C/f'sim{viva}.json').read_text())[J];(C/f'sim{viva}.json').unlink();f=lambda x:round(x*100,1);L=[]
     for g in S['imp']:
         t=g['top'];q=next((x for x in t if x[2] in(g['v'],g['l']) and x[0]>=.6*t[0][0]),t[0]);L.append([g['v'],g['l'],round(t[0][0]*100),['PO','DIV','N1'][q[1]],q[2],f(q[3]),f(q[4])])
     D['influencia'][J]=L
@@ -70,4 +73,4 @@ if json.loads(json.dumps(nuevo))==viejo: print('SIN CAMBIOS')
 else:
     D['actualizado']=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Madrid')).isoformat(timespec='seconds');(R/'datos.json').write_text(fmt(D));print('ACTUALIZADO')
 pend=[f'{p[3]}@{p[5]}' for p in reg if p[0]<=min(j+1,18) and p[4] is None]
-print('jornadaActual',j,'completa' if comp(j) else 'provisional','| pendientes hasta la siguiente:',len(pend),pend[:16]);print('fuente %:',D['probabilidad'].get(J,{}).get('fuente','-'),'| play offs:',len(D['playoffs']))
+print('jornadaActual',j,'completa' if comp(j) else 'provisional','| en juego:',viva if viva>j else '-','| pendientes hasta la siguiente:',len(pend),pend[:16]);print('fuente %:',D['probabilidad'].get(J,{}).get('fuente','-'),'| play offs:',len(D['playoffs']))
