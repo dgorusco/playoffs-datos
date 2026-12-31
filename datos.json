@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:24:01+01:00",
+ "actualizado": "2026-12-31T07:47:20+01:00",
  "jornadaActual": 16,
  "partidos": [
   [1,"2026-09-09","20:20","NE",10,"SEA",13],
@@ -342,5 +342,6 @@
  },
  "decide": {
   "17": [["BUF","N1",[["WAS"],["BUF"]]],["NE","PO",[["IND","NE"]]],["CIN","PO",[["CIN"],["IND"],["TEN"],["DEN"]]],["CIN","DIV",[["CIN"],["IND","TEN"]]],["CLE","FUERA",[["IND","PIT","NE"]]],["PIT","PO",[["IND","PIT"],["PIT","DEN"]]],["DEN","DIV",[["LAC"]]],["KC","PO",[["KC"],["IND"],["TEN"],["DEN"]]],["NYG","PO",[["JAX","NYG"]]],["NYG","DIV",[["JAX","NYG"]]],["WAS","FUERA",[["JAX","NYG"]]],["CHI","DIV",[["CHI"]]],["DET","DIV",[["DET"]]],["GB","FUERA",[["SEA"],["HOU"]]],["MIN","PO",[["CAR"],["MIN"],["TB"]]],["LAR","FUERA",[["CAR"],["MIN"],["TB"]]],["SEA","PO",[["SEA"],["HOU"]]]]
- }
+ },
+ "agenda": []
 }
